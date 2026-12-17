@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b16"><title>Deivison Configs | Free Fire</title>
+<style>
+:root{--bg:#050b16;--panel:#0c1b2e;--panel2:#102b43;--blue:#16baff;--cyan:#67e8f9;--muted:#a5bcd2;--line:#244563}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#102944 0,#050b16 48%);color:#f5faff;font-family:Arial,sans-serif;min-height:100vh}
+header{padding:25px 16px 18px;text-align:center;border-bottom:1px solid #18334d}h1{margin:0;font-size:clamp(25px,7vw,36px);letter-spacing:1px}h1 span{color:var(--blue)}header p{color:var(--cyan);font-size:11px;letter-spacing:3px;margin:9px 0 0}
+main{width:min(680px,100%);margin:auto;padding:18px 14px 40px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:15px}
+.tab,button,select{font:inherit}.tab{border:1px solid var(--line);background:#0b1929;color:#c7d9e8;padding:13px 8px;border-radius:12px;font-weight:bold}.tab.active{background:#0b4267;border-color:var(--blue);color:white}
+.panel{background:linear-gradient(145deg,#0c1b2e,#091525);border:1px solid #193752;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 12px 35px #0005}
+h2{font-size:20px;margin:0 0 16px}h3{font-size:17px;margin:0 0 12px;color:var(--cyan)}label{display:block;color:var(--muted);font-size:11px;font-weight:bold;letter-spacing:1px;margin:14px 0 7px}
+select{width:100%;background:#071321;color:white;border:1px solid #31516f;border-radius:10px;padding:13px;outline:none}button.primary{width:100%;border:0;border-radius:11px;background:linear-gradient(90deg,#087fbe,#16baff);color:#00111d;font-weight:900;padding:14px;margin-top:17px}
+button:disabled{opacity:.4}.result{display:none;background:#102b43;border:1px solid #1b5276;border-radius:13px;padding:14px;margin-top:16px}.result.show{display:block}.value{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #244563}.value strong{color:var(--cyan);font-size:19px}.hint{font-size:12px;color:var(--muted);line-height:1.5}
+.preset{display:flex;gap:8px;flex-wrap:wrap}.preset button{flex:1;min-width:105px;background:#091727;border:1px solid var(--line);border-radius:10px;color:#d9edff;padding:11px}.preset button.chosen{border-color:var(--blue);background:#10446a}
+.extra{display:flex;align-items:center;justify-content:space-between;background:#091727;border:1px solid var(--line);padding:14px;border-radius:12px;margin:10px 0}.switch{width:48px;height:27px;border:0;border-radius:20px;background:#33485c;position:relative;cursor:pointer}.switch:after{content:"";position:absolute;width:19px;height:19px;left:4px;top:4px;background:white;border-radius:50%;transition:.2s}.switch.on{background:#078bc9}.switch.on:after{left:25px}
+footer{text-align:center;color:#6f8da8;font-size:11px;padding:15px}
+</style></head>
+<body>
+<header><h1>DEIVISON <span>CONFIGS</span></h1><p>FREE FIRE • CONFIGURAÇÃO PERSONALIZADA</p></header>
+<main>
+<nav class="tabs"><button class="tab active" data-tab="gerador">🎯 Gerador + Mira</button><button class="tab" data-tab="extras">⚡ Extras</button></nav>
+<section id="gerador" class="panel">
+<h2>🎯 Gerador de sensibilidade</h2>
+<label for="platform">SISTEMA DO CELULAR</label><select id="platform"><option value="Android">Android</option><option value="iOS">iPhone (iOS)</option></select>
+<label for="brand">MARCA DO APARELHO</label><select id="brand"><option value="">Selecione a marca</option></select>
+<label for="model">MODELO DO APARELHO</label><select id="model" disabled><option value="">Escolha a marca primeiro</option></select>
+<button class="primary" id="generate" disabled>GERAR CONFIGURAÇÃO</button>
+<div id="result" class="result"><h3 id="deviceTitle">Sua configuração</h3><div id="sensitivities"></div><div id="androidExtras"></div><p class="hint">Valores gerados como ponto de partida. Teste no treinamento e ajuste conforme sua preferência e desempenho do aparelho.</p></div>
+<hr style="border:0;border-top:1px solid #244563;margin:20px 0">
+<h2>🎯 Ajuste de mira</h2><p class="hint">Escolha um estilo para gerar uma configuração com foco diferente.</p>
+<div class="preset" id="presets"><button class="chosen" data-preset="Precisão">Precisão</button><button data-preset="Equilibrada">Equilibrada</button><button data-preset="Rápida">Rápida</button><button data-preset="Suave">Suave</button></div>
+</section>
+<section id="extras" class="panel" hidden><h2>⚡ Extras especiais</h2><p class="hint">Ative ou desative cada opção separadamente. Os extras são apenas recursos demonstrativos desta página.</p>
+<div class="extra"><div><b>Input Lag</b><div class="hint">Dicas para reduzir atrasos de resposta.</div></div><button class="switch" aria-label="Ativar Input Lag"></button></div>
+<div class="extra"><div><b>Liquid Glass</b><div class="hint">Altera somente a aparência deste site.</div></div><button class="switch" aria-label="Ativar Liquid Glass"></button></div>
+<div class="extra"><div><b>Boneco Lento</b><div class="hint">Opção visual/demonstrativa.</div></div><button class="switch" aria-label="Ativar Boneco Lento"></button></div>
+<div class="extra"><div><b>Headtrick</b><div class="hint">Sugestão de ajuste; não garante capa.</div></div><button class="switch" aria-label="Ativar Headtrick"></button></div>
+<p class="hint">O site não altera diretamente as configurações internas do Android, iOS ou Free Fire. DPI só é exibido como referência para Android.</p>
+</section>
+<footer>DEIVISON CONFIGS © 2026</footer>
+</main>
+<script>
+const devices = {"Infinix": ["Smart 5", "Smart 6", "Smart 7", "Smart 8", "Hot 10", "Hot 11", "Hot 12", "Hot 20", "Hot 30", "Hot 40", "Hot 50", "Note 10", "Note 11", "Note 12", "Note 30", "Note 40", "Zero 8", "Zero 20", "Zero 30", "GT 10 Pro", "GT 20 Pro", "Hot 6", "Hot 9", "S5"], "Samsung": ["Galaxy A03", "Galaxy A04", "Galaxy A05", "Galaxy A06", "Galaxy A12", "Galaxy A13", "Galaxy A14", "Galaxy A15", "Galaxy A16", "Galaxy A22", "Galaxy A23", "Galaxy A24", "Galaxy A25", "Galaxy A32", "Galaxy A33", "Galaxy A34", "Galaxy A35", "Galaxy A52", "Galaxy A53", "Galaxy A54", "Galaxy A55", "Galaxy S21", "Galaxy S22", "Galaxy S23"], "Xiaomi": ["Mi 9", "Mi 10", "Mi 11", "Mi 12", "Mi 13", "Mi 14", "Mi 9T", "Mi 10T", "Mi 11 Lite", "Mi 12 Lite", "Mi Note 10", "Mi Note 10 Lite", "Xiaomi 11T", "Xiaomi 12T", "Xiaomi 13T", "Xiaomi 14T", "Redmi 9", "Redmi 10", "Redmi 12", "Redmi 13", "Poco X3", "Poco X4", "Poco X5", "Poco X6"], "Redmi": ["Redmi 9A", "Redmi 9C", "Redmi 10A", "Redmi 10C", "Redmi 12C", "Redmi 13C", "Redmi 9", "Redmi 10", "Redmi 11", "Redmi 12", "Redmi 13", "Redmi Note 8", "Redmi Note 9", "Redmi Note 10", "Redmi Note 11", "Redmi Note 12", "Redmi Note 13", "Redmi Note 14", "Redmi Note 10 Pro", "Redmi Note 11 Pro", "Redmi Note 12 Pro", "Redmi Note 13 Pro", "Redmi Note 14 Pro", "Redmi A3"], "Motorola": ["Moto E6", "Moto E7", "Moto E13", "Moto E20", "Moto E22", "Moto E32", "Moto G20", "Moto G22", "Moto G23", "Moto G24", "Moto G30", "Moto G31", "Moto G32", "Moto G34", "Moto G41", "Moto G42", "Moto G52", "Moto G53", "Moto G54", "Moto G60", "Moto G73", "Moto G84", "Edge 30", "Edge 40"], "POCO": ["POCO C3", "POCO C40", "POCO C50", "POCO C55", "POCO C65", "POCO M2", "POCO M3", "POCO M4", "POCO M5", "POCO M6", "POCO X3 NFC", "POCO X3 Pro", "POCO X4 Pro", "POCO X5", "POCO X5 Pro", "POCO X6", "POCO X6 Pro", "POCO X7", "POCO F2 Pro", "POCO F3", "POCO F4", "POCO F5", "POCO F6", "POCO F6 Pro"], "Realme": ["C11", "C12", "C15", "C21", "C25", "C30", "C33", "C35", "C51", "C53", "C55", "C61", "C63", "C65", "Narzo 30", "Narzo 50", "Narzo 60", "Narzo 70", "Realme 7", "Realme 8", "Realme 9", "Realme 10", "Realme 11", "Realme 12"], "Tecno": ["Pop 5", "Pop 6", "Pop 7", "Pop 8", "Spark 6", "Spark 7", "Spark 8", "Spark 9", "Spark 10", "Spark 20", "Spark 20C", "Spark 20 Pro", "Spark 30", "Camon 15", "Camon 16", "Camon 17", "Camon 18", "Camon 19", "Camon 20", "Camon 30", "Pova 2", "Pova 3", "Pova 5", "Pova 6"], "ASUS": ["Zenfone 5", "Zenfone 6", "Zenfone 7", "Zenfone 8", "Zenfone 9", "Zenfone 10", "ROG Phone 3", "ROG Phone 4", "ROG Phone 5", "ROG Phone 5s", "ROG Phone 6", "ROG Phone 6D", "ROG Phone 7", "ROG Phone 8", "ROG Phone 8 Pro", "ROG Phone II", "ROG Phone 3 Strix", "ROG Phone 5 Ultimate", "ROG Phone 6 Pro", "ROG Phone 7 Ultimate", "Zenfone Max Pro M1", "Zenfone Max Pro M2", "Zenfone 4", "Zenfone 4 Max"], "OPPO": ["A15", "A32", "A17", "A18", "A31", "A 했32", "A38", "A52", "A53", "A54", "A57", "A58", "A74", "A76", "A77", "A78", "A79", "A92", "Reno 5", "Reno 6", "Reno 7", "Reno 8", "Reno 10", "Reno 11"], "Vivo": ["Y11", "Y12", "Y15", "Y16", "Y17", "Y20", "Y21", "Y22", "Y27", "Y30", "Y33", "Y35", "Y36", "Y50", "Y53", "Y55", "Y56", "Y72", "V20", "V21", "V23", "V25", "V27", "V29"], "OnePlus": ["OnePlus 6", "OnePlus 6T", "OnePlus 7", "OnePlus 7T", "OnePlus 8", "OnePlus 8T", "OnePlus 9", "OnePlus 9R", "OnePlus 9 Pro", "OnePlus 10R", "OnePlus 10 Pro", "OnePlus 11", "OnePlus 12", "Nord", "Nord 2", "Nord 2T", "Nord 3", "Nord CE", "Nord CE 2", "Nord CE 3", "Nord N10", "Nord N20", "Nord N30", "OnePlus 12R"], "Huawei": ["P20", "P20 Lite", "P30", "P30 Lite", "P40", "P40 Lite", "P50", "P50 Pro", "P60", "Mate 20", "Mate 30", "Mate 40", "Mate 50", "Nova 3", "Nova 5T", "Nova 7i", "Nova 8i", "Nova 9", "Nova 10", "Nova 11", "Y6", "Y7", "Y9", "Y9 Prime"], "iPhone": ["iPhone 8", "iPhone 8 Plus", "iPhone X", "iPhone XR", "iPhone XS", "iPhone XS Max", "iPhone 11", "iPhone 11 Pro", "iPhone 11 Pro Max", "iPhone 12", "iPhone 12 mini", "iPhone 12 Pro", "iPhone 12 Pro Max", "iPhone 13", "iPhone 13 mini", "iPhone 13 Pro", "iPhone 13 Pro Max", "iPhone 14", "iPhone 14 Plus", "iPhone 14 Pro", "iPhone 14 Pro Max", "iPhone 15", "iPhone 15 Pro", "iPhone 16"]};
+const brand=document.querySelector('#brand'), model=document.querySelector('#model'), platform=document.querySelector('#platform'), generate=document.querySelector('#generate'), result=document.querySelector('#result');
+Object.keys(devices).forEach(b=>{const o=document.createElement('option');o.value=b;o.textContent=b;brand.append(o)});
+brand.addEventListener('change',()=>{model.innerHTML='<option value="">Selecione o modelo</option>';(devices[brand.value]||[]).forEach(m=>{let o=document.createElement('option');o.value=m;o.textContent=m;model.append(o)});model.disabled=!brand.value;generate.disabled=true;result.classList.remove('show')});
+model.addEventListener('change',()=>{generate.disabled=!(brand.value&&model.value);result.classList.remove('show')});
+platform.addEventListener('change',()=>result.classList.remove('show'));
+let preset='Precisão';
+document.querySelectorAll('[data-preset]').forEach(btn=>btn.addEventListener('click',()=>{preset=btn.dataset.preset;document.querySelectorAll('[data-preset]').forEach(x=>x.classList.toggle('chosen',x===btn));result.classList.remove('show')}));
+function randomInt(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+generate.addEventListener('click',()=>{
+ const vals={Precisão:[190,180,170,160,130,175],Equilibrada:[180,170,160,150,125,165],Rápida:[200,195,185,175,145,190],Suave:[165,155,145,135,115,150]}[preset];
+ const names=['Geral','Ponto vermelho','Mira 2x','Mira 4x','Mira AWM','Olhadinha'];
+ document.querySelector('#deviceTitle').textContent=brand.value+' '+model.value+' • '+preset;
+ document.querySelector('#sensitivities').innerHTML=names.map((n,i)=>`<div class="value"><span>${n}</span><strong>${Math.max(101,Math.min(200,vals[i]+randomInt(-5,5)))}</strong></div>`).join('');
+ document.querySelector('#androidExtras').innerHTML=platform.value==='Android'?`<div class="value"><span>DPI (referência)</span><strong>${randomInt(400,600)}</strong></div><div class="value"><span>Botão de tiro</span><strong>${randomInt(40,60)}%</strong></div>`:`<div class="value"><span>Botão de tiro</span><strong>${randomInt(40,60)}%</strong></div>`;
+ result.classList.add('show');
+});
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==btn.dataset.tab)}));
+document.querySelectorAll('.switch').forEach(btn=>btn.addEventListener('click',()=>btn.classList.toggle('on')));
+</script></body></html>
